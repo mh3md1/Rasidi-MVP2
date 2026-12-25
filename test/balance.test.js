@@ -1,17 +1,17 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {calculate, carry, money, units} from '../app/balance.js'
-const base = {previous:'1200', current:'1212', opening:'40', payment:'10', rate:'2.50'}
+const base = {previous:'1200', current:'1212', opening:'250', payment:'10', rate:'20.00'}
 const cases = [
-  ['sample', {}, 1200, 3000, 2000, 'credit'],
-  ['higher rate', {rate:'3'}, 1200, 3600, 1400, 'credit'],
-  ['opening debt', {opening:'-5'}, 1200, 3000, -2500, 'due'],
-  ['exact settlement', {opening:'20'}, 1200, 3000, 0, 'settled'],
-  ['no use', {current:'1200'}, 0, 0, 5000, 'credit'],
-  ['Arabic decimals', {current:'١٢١٢٫٥', rate:'٢٫٥٠'}, 1250, 3125, 1875, 'credit'],
-  ['Persian digits and comma', {previous:'۱۲۰۰,۵'}, 1150, 2875, 2125, 'credit'],
-  ['round half up', {current:'1200.01'}, 1, 3, 4997, 'credit'],
-  ['fractional charge below half', {current:'1200.01',rate:'0.49'}, 1, 0, 5000, 'credit']
+  ['sample', {}, 1200, 24000, 2000, 'credit'],
+  ['higher rate', {rate:'25'}, 1200, 30000, -4000, 'due'],
+  ['opening debt', {opening:'-5'}, 1200, 24000, -23500, 'due'],
+  ['exact settlement', {opening:'230'}, 1200, 24000, 0, 'settled'],
+  ['no use', {current:'1200'}, 0, 0, 26000, 'credit'],
+  ['Arabic decimals', {current:'١٢١٢٫٥', rate:'٢٠٫٠٠'}, 1250, 25000, 1000, 'credit'],
+  ['Persian digits and comma', {previous:'۱۲۰۰,۵'}, 1150, 23000, 3000, 'credit'],
+  ['round half up', {current:'1200.01',rate:'20.50'}, 1, 21, 25979, 'credit'],
+  ['fractional charge below half', {current:'1200.01',rate:'0.49'}, 1, 0, 26000, 'credit']
 ]
 for (const [name, fields, usage, charge, net, status] of cases) {
   test(name, () => {
@@ -33,13 +33,13 @@ for (const [name,key,value,reason] of [
 }
 test('next period excludes old payment', () => {
   const next = carry(calculate(base))
-  assert.deepEqual(next, {previous:'1212',opening:'20.00',rate:'2.50'})
-  const end = calculate({...next, payment:'0',current:'1218'})
+  assert.deepEqual(next, {previous:'1212',opening:'20.00',rate:'20.00'})
+  const end = calculate({...next, payment:'0',current:'1212.75'})
   assert.equal(money(end.net),'5.00')
 })
 test('debt rolls over and can be paid', () => {
   const next = carry(calculate({...base,opening:'0',current:'1212.10'}))
   assert.equal(units(121210),'1212.1')
-  assert.equal(next.opening,'-20.25')
-  assert.equal(calculate({...next,current:'1212.1',payment:'20.25'}).status,'settled')
+  assert.equal(next.opening,'-232.00')
+  assert.equal(calculate({...next,current:'1212.1',payment:'232.00'}).status,'settled')
 })

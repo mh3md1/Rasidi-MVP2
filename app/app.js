@@ -2,7 +2,7 @@ import {calculate, money, units} from './balance.js'
 import {read, update} from './storage.js'
 const $ = id => document.getElementById(id)
 const fields = ['previous','current','rate','opening','payment']
-const sample = {previous:'1200',current:'1212',opening:'40',rate:'2.50',payment:'10'}
+const sample = {previous:'1200',current:'1212',opening:'250',rate:'20.00',payment:'10'}
 const price = n => money(n) + ' شيكل'
 const kwh = n => units(n) + ' ك.و.س'
 let snapshot, trial, result

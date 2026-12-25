@@ -12,8 +12,8 @@ Use Node 20+ and run `node --test` in the project directory for the checks.
 2. Review the rate, readings, signed opening balance and payments since the
    earlier reading. Go back and correct any entry without losing the others.
 3. Show usage, the rounded charge and a separate credit, settlement or debt.
-   Sample: 1200 to 1212 at 2.50 costs 30.00. Opening credit 40 plus a new
-   payment of 10 leaves 20.00. At 3.00 the same usage would cost 36.00.
+   Sample: 1200 to 1212 at 20.00 costs 240.00. Opening credit 250 plus a new
+   payment of 10 leaves 20.00. At 25.00 the same usage would cost 300.00.
 4. A sample must never replace a household's values. Remember only the latest
    confirmed reading, balance and rate if requested on a personal device.
    Start the next period with a zero payment. Provide a way to clear saved data.
@@ -35,12 +35,11 @@ nine calculations, nine invalid entries and two consecutive-period cases.
 Five storage tests cover minimisation, deletion, stale tabs, bad data and
 blocked writes. All numbers are illustrative.
 
-In a browser the sample price was changed to 3.00, then corrected to 2.50.
-The charge went from 36.00 to 30.00 and the final credit was 20.00.
-A separate manual check rejected a meter drop from 100 to 99. Replacing 99
-with 114 at 2.50, with a starting credit of 20 and a payment of 10, gave a
-debt of 5. After opt-in and reload the next reading started at 114, with a
-debt of 5 and payment of 0. Removal restored the blank starting state.
+The sample rate is editable. At 25.00 the charge is 300.00 and 40.00 is due.
+Correcting the rate to 20.00 leaves a credit of 20.00 after a charge of 240.00.
+A separate manual check rejected a meter drop from 100 to 99. With a valid
+reading and a debt of 5, opt-in and reload restored the reading and debt with
+a payment of 0. Removal restored the blank starting state.
 
 ## Privacy and limitations
 

@@ -7,12 +7,12 @@ function browser() {
     setItem:(k,v) => entries.set(k,v), removeItem:k => entries.delete(k)}
   return {localStorage}
 }
-const sample = {current:121200, net:2000, rate:250, payment:1000}
+const sample = {current:121200, net:2000, rate:2000, payment:1000}
 test('only the three allowed fields persist', () => {
   const b = browser()
   assert.deepEqual(read(b),{token:null})
   update(b, null, sample)
-  assert.deepEqual(read(b).data,{previous:'1212',opening:'20.00',rate:'2.50'})
+  assert.deepEqual(read(b).data,{previous:'1212',opening:'20.00',rate:'20.00'})
 })
 test('clearing does not remove unrelated entries', () => {
   const b = browser()
